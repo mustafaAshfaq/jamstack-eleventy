@@ -7,19 +7,21 @@
     "test": "node --test test/*.test.js",
     "typecheck": "node --check .eleventy.js",
     "build": "eleventy --input=templates --output=dist",
-    "serve": "eleventy --serve "
+    "serve": "eleventy --serve ",
+    "sandcastle": "npx tsx .sandcastle/main.mts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@11ty/eleventy": "^1.0.2"
+    "@11ty/eleventy": "^1.0.2",
+    "@ai-hero/sandcastle": "file:../ai-hero-sandcastle-0.14.0.tgz",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@11ty/eleventy-navigation": "^0.3.5",
-    "@types/minio": "^7.0.15",
     "js-yaml": "^4.1.0",
-    "minio": "^7.0.32",
-    "node-fetch": "^3.3.0"
+    "node-fetch": "^3.3.0",
+    "tsx": "^4.23.15"
   }
 }
