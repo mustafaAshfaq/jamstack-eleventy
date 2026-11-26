@@ -7,6 +7,7 @@ module.exports=function(eleventyConfig){
     eleventyConfig.addLayoutAlias('page-blogs','pageLayout/page-blogs');
     eleventyConfig.addPassthroughCopy('./templates/styles');
     eleventyConfig.addPassthroughCopy('./templates/images');
+    eleventyConfig.addPassthroughCopy('./templates/scripts');
     eleventyConfig.addDataExtension('yaml',contents=>jsYaml.load(contents))
     eleventyConfig.addShortcode('clientFriendTag',function(name){
         return `<a class="badge badge-secondary mr-2" href="/clients/${name}">${name}</a>`
