@@ -1,5 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const nunjucks = require("nunjucks");
 const theme = require("../templates/scripts/theme.js");
 
 function fakeEnv({ stored = null, prefersDark = false } = {}) {
@@ -58,10 +61,6 @@ test("storage failures do not break theming", () => {
   assert.strictEqual(theme.toggle(env), "dark");
   assert.strictEqual(env.root.attrs["data-theme"], "dark");
 });
-
-const fs = require("node:fs");
-const path = require("path");
-const nunjucks = require("nunjucks");
 
 function renderNav() {
   const env = new nunjucks.Environment(

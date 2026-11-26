@@ -14,11 +14,14 @@ siteTitle: JAMStack with Eleventy
     <link rel="stylesheet" href="/styles/main.css">
     <script src="/scripts/theme.js"></script>
     <script>
-      SiteTheme.init({
-        root: document.documentElement,
-        storage: window.localStorage,
-        prefersDark: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      });
+      function themeEnv() {
+        return {
+          root: document.documentElement,
+          storage: window.localStorage,
+          prefersDark: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+        };
+      }
+      SiteTheme.init(themeEnv());
     </script>
     </head>
   <body class="bg-dark">
@@ -27,11 +30,7 @@ siteTitle: JAMStack with Eleventy
   {% include "social.njk" %}
   <script>
     document.getElementById("theme-toggle").addEventListener("click", function () {
-      SiteTheme.toggle({
-        root: document.documentElement,
-        storage: window.localStorage,
-        prefersDark: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      });
+      SiteTheme.toggle(themeEnv());
     });
   </script>
   </body>
