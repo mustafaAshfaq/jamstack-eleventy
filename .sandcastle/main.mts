@@ -73,7 +73,7 @@ const hooks = {
 // Copy node_modules from the host into the worktree before each sandbox
 // starts. Avoids a full npm install from scratch; the hook above handles
 // platform-specific binaries and any packages added since the last copy.
-const copyToWorktree = ["node_modules"];
+const copyToWorktree = ["ai-hero-sandcastle-0.14.0.tgz"];
 const timeouts={"copyToWorktreeMs":300000};
 // ---------------------------------------------------------------------------
 // Main loop

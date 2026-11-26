@@ -15,7 +15,7 @@
   "license": "ISC",
   "dependencies": {
     "@11ty/eleventy": "^1.0.2",
-    "@ai-hero/sandcastle": "file:../ai-hero-sandcastle-0.14.0.tgz",
+    "@ai-hero/sandcastle": "file:./ai-hero-sandcastle-0.14.0.tgz",
     "zod": "^4.6.7"
   },
   "devDependencies": {
