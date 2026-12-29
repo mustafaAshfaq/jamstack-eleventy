@@ -13,6 +13,7 @@ siteTitle: JAMStack with Eleventy
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <link rel="stylesheet" href="/styles/main.css">
     <script src="/scripts/theme.js"></script>
+    <script src="/scripts/sidebar.js"></script>
     <script>
       function themeEnv() {
         return {
@@ -21,7 +22,17 @@ siteTitle: JAMStack with Eleventy
           prefersDark: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
         };
       }
+      var sidebarQuery = window.matchMedia && window.matchMedia("(max-width: 767.98px)");
+      function sidebarEnv() {
+        return {
+          root: document.documentElement,
+          storage: window.localStorage,
+          isMobile: !!(sidebarQuery && sidebarQuery.matches),
+          toggles: Array.prototype.slice.call(document.querySelectorAll("[aria-controls='site-sidebar']"))
+        };
+      }
       SiteTheme.init(themeEnv());
+      SiteSidebar.init(sidebarEnv());
     </script>
     </head>
   <body class="bg-dark">
@@ -32,6 +43,39 @@ siteTitle: JAMStack with Eleventy
     document.getElementById("theme-toggle").addEventListener("click", function () {
       SiteTheme.toggle(themeEnv());
     });
+
+    (function () {
+      var toggleButton = document.getElementById("sidebar-toggle");
+      var sidebarEl = document.getElementById("site-sidebar");
+      function closeMobile(returnFocus) {
+        var env = sidebarEnv();
+        if (!env.isMobile) return;
+        SiteSidebar.close(env);
+        if (returnFocus) toggleButton.focus();
+      }
+
+      SiteSidebar.init(sidebarEnv());
+      toggleButton.addEventListener("click", function () {
+        SiteSidebar.toggle(sidebarEnv());
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sidebar-close]"), function (el) {
+        el.addEventListener("click", function () {
+          SiteSidebar.close(sidebarEnv());
+          toggleButton.focus();
+        });
+      });
+      sidebarEl.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("a")) closeMobile(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" || e.key === "Esc") closeMobile(true);
+      });
+      if (sidebarQuery) {
+        var onChange = function () { SiteSidebar.init(sidebarEnv()); };
+        if (sidebarQuery.addEventListener) sidebarQuery.addEventListener("change", onChange);
+        else if (sidebarQuery.addListener) sidebarQuery.addListener(onChange);
+      }
+    })();
   </script>
   </body>
     <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>

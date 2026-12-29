@@ -61,3 +61,109 @@
     color: #e6edf3;
     border-color: #30363d;
 }
+
+/* Sidebar: docked and collapsible on desktop, overlay drawer on mobile.
+   State lives on <html data-sidebar="open|closed">. */
+:root{
+    --sidebar-width: 15rem;
+}
+body{
+    overflow-x: hidden;
+}
+.theme-content{
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+}
+.theme-content img,
+.theme-content video,
+.theme-content iframe{
+    max-width: 100%;
+    height: auto;
+}
+.theme-content pre{
+    max-width: 100%;
+    overflow-x: auto;
+}
+.sidebar-toggle,
+.sidebar-close{
+    line-height: 1;
+    font-size: 1.15rem;
+}
+.sidebar-toggle:focus,
+.sidebar-close:focus{
+    box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .4);
+}
+.site-sidebar{
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    width: var(--sidebar-width);
+    max-width: 85vw;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-transform: translateX(-100%);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility .25s ease;
+}
+[data-sidebar="open"] .site-sidebar{
+    -webkit-transform: none;
+    transform: none;
+    visibility: visible;
+}
+.sidebar-header{
+    min-height: 3.25rem;
+}
+.site-sidebar .nav-link{
+    color: rgba(255, 255, 255, .75);
+    padding: .6rem 1rem;
+}
+.site-sidebar .nav-link:hover,
+.site-sidebar .nav-link:focus{
+    color: #fff;
+    background-color: rgba(255, 255, 255, .08);
+}
+.sidebar-heading{
+    color: rgba(255, 255, 255, .5);
+    letter-spacing: .05em;
+}
+.sidebar-backdrop{
+    display: none;
+}
+@media (min-width: 768px){
+    body{
+        transition: padding-left .25s ease;
+    }
+    [data-sidebar="open"] body{
+        padding-left: var(--sidebar-width);
+    }
+}
+@media (max-width: 767.98px){
+    [data-sidebar="open"] body{
+        overflow: hidden;
+    }
+    [data-sidebar="open"] .sidebar-backdrop{
+        display: block;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1035;
+        background-color: rgba(0, 0, 0, .5);
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    body,
+    .site-sidebar{
+        transition: none;
+    }
+}
+[data-theme="dark"] .site-sidebar{
+    background-color: #0d1117 !important;
+    border-right: 1px solid #30363d;
+}
