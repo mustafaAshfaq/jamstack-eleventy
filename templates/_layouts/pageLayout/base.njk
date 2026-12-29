@@ -47,33 +47,33 @@ siteTitle: JAMStack with Eleventy
     (function () {
       var toggleButton = document.getElementById("sidebar-toggle");
       var sidebarEl = document.getElementById("site-sidebar");
-      function closeMobile(returnFocus) {
+
+      function closeSidebar(focusToggle, mobileOnly) {
         var env = sidebarEnv();
-        if (!env.isMobile) return;
+        if (mobileOnly && !env.isMobile) return;
         SiteSidebar.close(env);
-        if (returnFocus) toggleButton.focus();
+        if (focusToggle) toggleButton.focus();
       }
 
-      SiteSidebar.init(sidebarEnv());
+      SiteSidebar.sync(sidebarEnv());
       toggleButton.addEventListener("click", function () {
         SiteSidebar.toggle(sidebarEnv());
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-sidebar-close]"), function (el) {
         el.addEventListener("click", function () {
-          SiteSidebar.close(sidebarEnv());
-          toggleButton.focus();
+          closeSidebar(true, false);
         });
       });
       sidebarEl.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest("a")) closeMobile(false);
+        if (e.target.closest && e.target.closest("a")) closeSidebar(false, true);
       });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" || e.key === "Esc") closeMobile(true);
+        if (e.key === "Escape" || e.key === "Esc") closeSidebar(true, true);
       });
       if (sidebarQuery) {
-        var onChange = function () { SiteSidebar.init(sidebarEnv()); };
-        if (sidebarQuery.addEventListener) sidebarQuery.addEventListener("change", onChange);
-        else if (sidebarQuery.addListener) sidebarQuery.addListener(onChange);
+        var onBreakpointChange = function () { SiteSidebar.init(sidebarEnv()); };
+        if (sidebarQuery.addEventListener) sidebarQuery.addEventListener("change", onBreakpointChange);
+        else if (sidebarQuery.addListener) sidebarQuery.addListener(onBreakpointChange);
       }
     })();
   </script>

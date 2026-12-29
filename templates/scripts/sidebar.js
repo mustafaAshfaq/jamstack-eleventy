@@ -5,10 +5,18 @@
   var STORAGE_KEY = "sidebar";
   var STATES = ["open", "closed"];
 
+  function isValidState(value) {
+    return STATES.indexOf(value) !== -1;
+  }
+
+  function nextState(current) {
+    return current === "open" ? "closed" : "open";
+  }
+
   // Mobile always starts closed so the drawer never covers the page on load.
   function resolveState(stored, isMobile) {
     if (isMobile) return "closed";
-    return STATES.indexOf(stored) !== -1 ? stored : "open";
+    return isValidState(stored) ? stored : "open";
   }
 
   function read(storage) {
@@ -29,7 +37,7 @@
 
   function current(env) {
     var attr = env.root.getAttribute && env.root.getAttribute("data-sidebar");
-    return STATES.indexOf(attr) !== -1 ? attr : resolveState(read(env.storage), env.isMobile);
+    return isValidState(attr) ? attr : resolveState(read(env.storage), env.isMobile);
   }
 
   // env: { root: element, storage: Storage, isMobile: boolean, toggles?: element[] }
@@ -37,9 +45,14 @@
     return apply(env, resolveState(read(env.storage), env.isMobile));
   }
 
+  // Re-apply the active state (e.g. after toggle controls enter the DOM).
+  function sync(env) {
+    return apply(env, current(env));
+  }
+
   // Only the desktop choice is remembered; the mobile drawer is transient.
   function toggle(env) {
-    var next = current(env) === "open" ? "closed" : "open";
+    var next = nextState(current(env));
     if (!env.isMobile) write(env.storage, next);
     return apply(env, next);
   }
@@ -48,5 +61,13 @@
     return apply(env, "closed");
   }
 
-  return { STORAGE_KEY: STORAGE_KEY, resolveState: resolveState, init: init, toggle: toggle, close: close };
+  return {
+    STORAGE_KEY: STORAGE_KEY,
+    resolveState: resolveState,
+    nextState: nextState,
+    init: init,
+    sync: sync,
+    toggle: toggle,
+    close: close,
+  };
 });

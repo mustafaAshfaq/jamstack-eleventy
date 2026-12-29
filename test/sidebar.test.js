@@ -45,11 +45,23 @@ test("resolveState always starts closed on mobile", () => {
   assert.strictEqual(sidebar.resolveState(null, true), "closed");
 });
 
+test("nextState flips between open and closed", () => {
+  assert.strictEqual(sidebar.nextState("open"), "closed");
+  assert.strictEqual(sidebar.nextState("closed"), "open");
+});
+
 test("init applies state to the root and syncs aria-expanded on toggles", () => {
   const env = fakeEnv();
   assert.strictEqual(sidebar.init(env), "open");
   assert.strictEqual(env.root.attrs["data-sidebar"], "open");
   env.toggles.forEach((t) => assert.strictEqual(t.attrs["aria-expanded"], "true"));
+});
+
+test("sync re-applies the current state without reading storage again", () => {
+  const env = fakeEnv({ stored: "closed" });
+  env.root.setAttribute("data-sidebar", "open");
+  assert.strictEqual(sidebar.sync(env), "open");
+  assert.strictEqual(env.store.get(sidebar.STORAGE_KEY), "closed");
 });
 
 test("toggle closes then reopens and persists the choice on desktop", () => {
@@ -129,6 +141,7 @@ test("base layout loads and initialises the sidebar script", () => {
   const base = read("templates/_layouts/pageLayout/base.njk");
   assert.match(base, /\/scripts\/sidebar\.js/);
   assert.match(base, /SiteSidebar\.init/);
+  assert.match(base, /SiteSidebar\.sync/);
   assert.match(base, /SiteSidebar\.toggle/);
   assert.match(base, /SiteSidebar\.close/);
   assert.match(base, /Escape/);
